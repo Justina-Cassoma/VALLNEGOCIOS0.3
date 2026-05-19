@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VALLNEGÓCIOS</title>
+
+<!-- ÍCONES -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+
+/* =========================================
+   RESET
+========================================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+/* =========================================
+   VARIÁVEIS
+========================================= */
+:root{
+  --deep:#071a2d;
+  --deep2:#0b2239;
+  --gold:#c8a96b;
+  --white:#ffffff;
+}
+
+/* =========================================
+   BODY
+========================================= */
+html,
+body{
+  height:100%;
+}
+
+body{
+  display:flex;
+  flex-direction:column;
+
+  background:
+  radial-gradient(circle at top left,
+  rgba(200,169,107,.12),
+  transparent 30%),
+
+  radial-gradient(circle at bottom right,
+  rgba(255,255,255,.05),
+  transparent 30%),
+
+  var(--deep);
+
+  font-family:Arial, sans-serif;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* =========================================
+  GLOW ELEGANTE
+
+Brilho atrás do site.
+========================================= */
+body::before{
+    content:"";
+    position:fixed;
+    width:700px;
+    height:700px;
+    background:radial-gradient(circle,
+    rgba(200,169,107,0.20),
+    transparent 70%);
+    top:-300px;
+    left:-300px;
+    filter:blur(40px);
+    pointer-events:none;
+    z-index:-1;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:600px;
+    height:600px;
+    background:radial-gradient(circle,
+    rgba(12,94,160,0.10),
+    transparent 70%);
+    bottom:-500px;
+    right:-300px;
+    filter:blur(40px);
+    pointer-events:none;
+    z-index:-1;
+}
+/* =========================================
+   profundidade visual
+========================================= */
+.time-box{
+
+    background:rgba(255,255,255,0.04);
+
+    border:1px solid rgba(255,255,255,0.06);
+
+    backdrop-filter:blur(10px);
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,0.25);
+}
+/* =========================================
+   CONTEÚDO PRINCIPAL
+========================================= */
+.content{
+   flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+
+  padding:60px 20px;
+}
+
+/* =========================================
+   ANIMAÇÃO ENTRADA
+========================================= */
+
+
+
+@keyframes fadeUp{
+
+  from{
+    opacity:0;
+    transform:translateY(40px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+/* =========================================
+   TÍTULO
+========================================= */
+h1{
+  font-size:55px;
+  margin-bottom:20px;
+  letter-spacing:1px;
+}
+
+/* =========================================
+   IMAGEM
+========================================= */
+.construction-img{
+  width:180px;
+  margin-bottom:25px;
+
+  animation:float 4s ease-in-out infinite;
+}
+
+/* =========================================
+   ANIMAÇÃO FLUTUAR
+========================================= */
+@keyframes float{
+
+  0%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-12px);
+  }
+
+  100%{
+    transform:translateY(0);
+  }
+
+}
+
+/* =========================================
+   TEXTO
+========================================= */
+p{
+  max-width:700px;
+  line-height:1.7;
+  color:#d5dde7;
+  margin-bottom:35px;
+  font-size:18px;
+}
+
+/* =========================================
+   FORMULÁRIO
+========================================= */
+.form{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+/* =========================================
+   INPUT
+========================================= */
+input{
+  width:320px;
+  padding:16px;
+
+  border:none;
+  border-radius:12px;
+
+  outline:none;
+
+  background:rgba(255,255,255,.08);
+
+  color:white;
+
+  font-size:15px;
+
+  border:1px solid rgba(255,255,255,.08);
+
+  transition:.3s;
+}
+
+/* INPUT FOCUS */
+input:focus{
+  border-color:var(--gold);
+
+  box-shadow:
+  0 0 15px rgba(200,169,107,.25);
+}
+
+/* PLACEHOLDER */
+input::placeholder{
+  color:#b8c4d1;
+}
+
+/* =========================================
+   BOTÃO
+========================================= */
+button {
+    padding: 18px 30px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(270deg,#e2c48a,#b99252,#f5e1a4,#c9a35a);
+    background-size: 300% 300%;
+    animation: gradientMove 6s ease infinite;
+    color: #071a2d;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.35s;
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow:0 15px 40px rgba(200,169,107,0.35);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+.footer{
+  width:100%;
+
+  padding:25px 20px;
+
+  text-align:center;
+
+  background:rgba(255,255,255,0.03);
+
+  border-top:
+  1px solid rgba(255,255,255,0.08);
+
+  backdrop-filter:blur(10px);
+
+  box-shadow:
+  0 -10px 30px rgba(0,0,0,0.25);
+}
+
+.footer-text{
+    color: rgba(255,255,255,0.55);
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.footer-text span{
+    color: var(--gold);
+}
+/* ANIMATION */
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(40px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+/* =========================================
+   REDES SOCIAIS
+========================================= */
+.socials{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+
+  margin-bottom:12px;
+}
+
+/* LINKS */
+.socials a{
+  width:42px;
+  height:42px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius:50%;
+
+  text-decoration:none;
+
+  background:rgba(255,255,255,.05);
+
+  color:white;
+
+  transition:.35s;
+}
+
+/* HOVER LINKS  saltando*/
+.socials a:hover{
+    transform:translateY(-6px);
+    background:linear-gradient(135deg,#e2c48a,#b99252);
+    color:#071a2d;
+}
+/* =========================================
+   COPYRIGHT
+========================================= */
+.copyright{
+  font-size:11px;
+  letter-spacing:1px;
+  color:rgba(255,255,255,.6);
+}
+
+/* =========================================
+   RESPONSIVO
+========================================= */
+@media(max-width:600px){
+
+  h1{
+    font-size:34px;
+  }
+
+  p{
+    font-size:15px;
+  }
+
+  .form{
+    flex-direction:column;
+    align-items:center;
+    width:100%;
+  }
+
+  input,
+  button{
+    width:100%;
+    max-width:320px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================================
+     CONTEÚDO
+========================================= -->
+<div class="content">
+
+  <h1>SITE EM CONSTRUÇÃO</h1>
+
+  <img
+  src="obra.png"
+  alt="Construção"
+  class="construction-img">
+
+  <p>
+    Estamos a desenvolver uma plataforma empresarial moderna,
+    sofisticada e preparada para o futuro.
+    Subscreva para ser notificado no lançamento oficial.
+  </p>
+
+  <!-- FORM -->
+  <form class="form">
+
+    <input
+      type="text"
+      id="typingInput"
+      required
+    >
+
+    <button type="submit">
+      Notificar-me
+    </button>
+
+  </form>
+
+</div>
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+<footer class="footer">
+
+    <div class="socials">
+
+        <a href="#">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+
+        <a href="https://api.whatsapp.com/send?phone=244958465748" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+
+        <a href="#">
+            <i class="fab fa-instagram"></i>
+        </a>
+
+        <a href="#">
+            <i class="fab fa-linkedin-in"></i>
+        </a>
+
+    </div>
+
+    <div class="footer-text">
+        © 2026 <span>VALLNEGÓCIOS</span> • Todos os direitos reservados
+    </div>
+
+</footer>
+
+<!-- =========================================
+     SCRIPT EFEITO DIGITAR
+========================================= -->
+<script>
+
+
+// ANIMAÇÃO TIPO "DIGITAÇÃO" NO PLACEHOLDER
+const input = document.querySelector("input");
+
+const text = "Digite o seu nome...";
+let i = 0;
+let isDeleting = false;
+
+function typeLoop() {
+    if (!isDeleting) {
+        input.setAttribute("placeholder", text.substring(0, i + 1));
+        i++;
+
+        if (i === text.length) {
+            isDeleting = true;
+            setTimeout(typeLoop, 1500);
+            return;
+        }
+    } else {
+        input.setAttribute("placeholder", text.substring(0, i - 1));
+        i--;
+
+        if (i === 0) {
+            isDeleting = false;
+        }
+    }
+
+    setTimeout(typeLoop, isDeleting ? 60 : 120);
+}
+
+typeLoop();
+
+</script>
+
+</body>
+</html>
